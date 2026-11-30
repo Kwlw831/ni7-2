@@ -4,11 +4,25 @@ from typing import Dict, List
 import json
 
 
+class BlackListTenant(BaseModel):
+    imie: str
+    nazwisko: str
+    powod: str
+
+    @staticmethod
+    def from_json_file(file_path: str) -> List['BlackListTenant']:
+        data = None
+        with open(file_path, 'r') as file:
+            data = json.load(file)
+        assert isinstance(data, list), "Expected a list"
+        return [BlackListTenant(**x) for x in data]
+
 class Parameters(BaseModel):
     apartments_json_path: str = 'data/apartments.json'
     tenants_json_path: str = 'data/tenants.json'
     transfers_json_path: str = 'data/transfers.json'
     bills_json_path: str = 'data/bills.json'
+    blacklist_json_path: str = 'data/blacklist.json'
 
 
 class Room(BaseModel):
